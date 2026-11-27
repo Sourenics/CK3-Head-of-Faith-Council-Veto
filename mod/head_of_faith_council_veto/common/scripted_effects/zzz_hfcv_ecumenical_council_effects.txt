@@ -1,5 +1,5 @@
 ﻿# Head of Faith Council Veto - single-object overrides of vanilla scripted effects from
-# common/scripted_effects/pam_ecumenical_council_effects.txt (game 1.20.1.2).
+# common/scripted_effects/pam_ecumenical_council_effects.txt (game 1.21).
 # Each effect is a vanilla copy; changes are marked HEAD OF FAITH COUNCIL VETO.
 
 pam_ecumenical_council_host_start_catalyst_effect = {
@@ -234,38 +234,9 @@ pam_sort_guests_into_ecumenical_council_groups_effect = {
 				NOT = {	has_relation_rival = scope:host }
 				# HEAD OF FAITH COUNCIL VETO: an AI Head of Faith who is not the host always opposes
 				hfcv_is_opposing_head_of_faith_trigger = no
-				trigger_if = {
-					limit = {
-						scope:activity = { has_current_phase = ecumenical_council_phase_first_debate }
-					}
-					scope:activity.activity_tenet:1 = {
-						save_temporary_scope_as = tenet
-					}
-					OR = {
-						scope:host = { has_strong_hook = prev }
-						ecumenical_council_attendee_support_value > 0
-					}
-				}
-				trigger_else_if = {
-					limit = {
-						scope:activity = { has_current_phase = ecumenical_council_phase_second_debate }
-					}
-					scope:activity.activity_tenet:2 = {
-						save_temporary_scope_as = tenet
-					}
-					OR = {
-						scope:host = { has_strong_hook = prev }
-						ecumenical_council_attendee_support_value > 0
-					}
-				}
-				trigger_else = {
-					scope:activity.var:third_debate_proposal ?= {
-						save_temporary_scope_as = doctrine
-					}
-					OR = {
-						scope:host = { has_strong_hook = prev }
-						ecumenical_council_doctrine_attendee_support_value > 0
-					}
+				OR = {
+					scope:host = { has_strong_hook = prev }
+					ecumenical_council_current_proposal_attendee_support_value > ecumenical_council_current_proposal_innovator_threshold_value
 				}
 			}
 			add_to_list = innovator
@@ -319,9 +290,11 @@ pam_sort_guests_into_ecumenical_council_groups_effect = {
 				# populate the list otherwise we have no random event at all.
 				ordered_in_list = {
 					list = conservative
-					# HEAD OF FAITH COUNCIL VETO: the AI Head of Faith is never flipped to support
 					limit = {
 						is_ai = yes
+						# Only flip attendees who lean towards the change, even if not past the innovator threshold
+						ecumenical_council_current_proposal_attendee_support_value > 0
+						# HEAD OF FAITH COUNCIL VETO: the AI Head of Faith is never flipped to support
 						hfcv_is_opposing_head_of_faith_trigger = no
 					}
 					max = { # a bit more to prevent all flipped
@@ -330,35 +303,40 @@ pam_sort_guests_into_ecumenical_council_groups_effect = {
 						max = 10
 						min = 1
 					}
-					order_by = {
-						if = {
-							limit = {
-								scope:activity = { has_current_phase = ecumenical_council_phase_first_debate }
-							}
-							scope:activity.activity_tenet:1 = {
-								save_temporary_scope_as = tenet
-							}
-							add = ecumenical_council_attendee_support_value
+					order_by = ecumenical_council_current_proposal_attendee_support_value
+					remove_from_list = conservative
+					add_to_list = innovator
+					scope:activity = {
+						remove_from_guest_subset = {
+							name = conservative
+							target = prev
 						}
-						else_if = {
-							limit = {
-								scope:activity = { has_current_phase = ecumenical_council_phase_second_debate }
-							}
-							scope:activity.activity_tenet:2 = {
-								save_temporary_scope_as = tenet
-							}
-							add = ecumenical_council_attendee_support_value
-						}
-						else = {
-							if = {
-								limit = { exists = scope:activity.var:third_debate_proposal }
-								scope:activity.var:third_debate_proposal = {
-									save_temporary_scope_as = doctrine
-								}
-							}
-							add = ecumenical_council_doctrine_attendee_support_value
+						add_to_guest_subset = {
+							name = innovator
+							target = prev
 						}
 					}
+				}
+			}
+			# Nearly every sway event needs an AI innovator, so we draft the least opposed AI conservative if none leans towards the change
+			# The Head of Faith stays a conservative to argue against the host, and we always leave at least one conservative
+			if = {
+				limit = {
+					NOT = {
+						any_in_list = {
+							list = innovator
+							this != scope:host
+						}
+					}
+					list_size:conservative >= 2
+				}
+				ordered_in_list = {
+					list = conservative
+					limit = {
+						NOT = { scope:host.faith.religious_head ?= this }
+					}
+					max = 1
+					order_by = ecumenical_council_current_proposal_attendee_support_value
 					remove_from_list = conservative
 					add_to_list = innovator
 					scope:activity = {

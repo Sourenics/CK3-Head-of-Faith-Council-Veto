@@ -4,8 +4,8 @@
 
 A Crusader Kings III mod that makes the Head of Faith the guardian of the faith at Ecumenical Councils called by the AI. In vanilla, the Head of Faith is just one more vote: an AI archbishop can call a council, gather a majority and change the faith's tenets and doctrines without the Pope's consent. With this mod, an AI council needs the Head of Faith present, and an AI Head of Faith always opposes and vetoes the changes. Councils you call, or that the Head of Faith calls, work as in vanilla.
 
-- **Game version:** 1.20.x
-- **Mod version:** 1.1.2
+- **Game version:** 1.21.x
+- **Mod version:** 1.1.3
 - **Author:** [Sourenics](https://github.com/Sourenics)
 - **Steam Workshop:** [Head of Faith Council Veto](https://steamcommunity.com/sharedfiles/filedetails/?id=3826064881)
 
@@ -69,7 +69,7 @@ Please open an [issue](../../issues/new/choose) using the **Bug report** templat
    - **macOS:** `~/Documents/Paradox Interactive/Crusader Kings III/logs/error.log`
 
    The log is overwritten every time the game starts, so copy it right after the problem happens, before launching the game again. Ideally, reproduce the problem in a session with **only Head of Faith Council Veto enabled**.
-2. **The game version** (shown in the main menu, for example 1.20.1) and **the mod version**.
+2. **The game version** (shown in the main menu, for example 1.21.0) and **the mod version**.
 3. **Your active DLCs** and **your full mod list in load order**.
 4. **The council:** who hosted it (player, player's puppet or AI), whether the Head of Faith is a player or AI and attended, and what happened in the vote.
 5. **Screenshots** of the council window and the vote result, if possible.

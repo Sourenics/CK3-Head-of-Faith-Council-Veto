@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.3
+
+- Updated for game version 1.21. This mod's copy of `pam_sort_guests_into_ecumenical_council_groups_effect`, which sorts the AI attendees into Innovators and Conservatives before each debate, was still the one from 1.20, so with the mod loaded councils kept the old sorting. It is now the 1.21 version: AI attendees join the Innovators only if their support for the current proposal passes the game's threshold, only those who lean towards the change are flipped to the Innovators, and if no AI attendee supports the host, the least opposed Conservative (never the Head of Faith) is moved to the Innovators. The mod's changes are the same: an AI Head of Faith who is not the host is never an Innovator and is never flipped.
+- The other effects and the vote tally event this mod overrides did not change in 1.21.
+
 ## 1.1.2
 
 - Fixed a vanilla bug in this mod's copy of `ecumenical_council_become_innovator_effect`, which also undid the Unofficial Patch fix for it when both mods were loaded: with the option "Let the light win over the assembly." of the Ecumenical Council event "In the Light", the up to three Conservatives it promises could fail to join the Innovators, because the change was applied to the council instead of to each of them. The mod now includes the Unofficial Patch fix, whether or not the Unofficial Patch is loaded. Nothing else changes.

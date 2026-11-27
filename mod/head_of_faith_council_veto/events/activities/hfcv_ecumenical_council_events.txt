@@ -1,7 +1,7 @@
 ﻿namespace = ecumenical_council_events
 
 # Head of Faith Council Veto - single-event override of ecumenical_council_events.0080 from
-# events/activities/ecumenical_council_activity/pam_ecumenical_council_events.txt (game 1.20.1.2).
+# events/activities/ecumenical_council_activity/pam_ecumenical_council_events.txt (game 1.21, unchanged since 1.20.1.2).
 # Vanilla copy; changes are marked HEAD OF FAITH COUNCIL VETO.
 
 # HEAD OF FAITH COUNCIL VETO: copy of the vanilla file-local save_major_scopes_effect, which can only
